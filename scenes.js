@@ -1,0 +1,166 @@
+/* ==========================================================================
+   Scenes — kütüphanesiz CSS/DOM tabanlı mini deney sahneleri.
+   enerji-ve-h-z'deki alev/kaynama/buz sahnelerine ek olarak burada:
+   renk değişimi, çökelek oluşumu ve gaz çıkışı (redoks) sahneleri de var —
+   Modül 1 (göstergeler) ve Modül 3 (tepkime türleri) sanal deneyleri için.
+   ========================================================================== */
+
+const Scenes = (function(){
+  function el(html){ const d=document.createElement("div"); d.innerHTML=html.trim(); return d.firstElementChild; }
+
+  /* ---- bağımsız (standalone) efektler: herhangi bir konteynere uygulanabilir ---- */
+  function spawnBubbleIn(host, opts){
+    if(!host) return;
+    opts = opts||{};
+    const b = el(`<span class="bubble"></span>`);
+    b.style.left = (opts.spread!=null ? (50-opts.spread/2)+Math.random()*opts.spread : (15+Math.random()*70))+"%";
+    const sz = (opts.minSize||4)+Math.random()*(opts.sizeRange||6);
+    b.style.width = sz+"px"; b.style.height = sz+"px";
+    b.style.animationDuration = (0.9+Math.random()*0.6)+"s";
+    host.appendChild(b);
+    b.addEventListener("animationend", ()=> b.remove());
+  }
+  function spawnSteamIn(host){
+    if(!host) return;
+    const s = el(`<span class="steam"></span>`);
+    s.style.left = (30+Math.random()*40)+"%";
+    s.style.animationDuration = (1.6+Math.random()*0.8)+"s";
+    host.appendChild(s);
+    s.addEventListener("animationend", ()=> s.remove());
+  }
+  function burst(container, opts){
+    opts = opts||{};
+    const cs = getComputedStyle(container);
+    if(cs.position==="static") container.style.position = "relative";
+    const b = el(`<div class="scene-burst"></div>`);
+    b.style.setProperty("--burst-color", opts.color || "#e08a1e");
+    container.appendChild(b);
+    b.addEventListener("animationend", ()=> b.remove());
+  }
+  /* dibe çöken tanecik (çökelek) üretir */
+  function spawnPrecipitateIn(host, color){
+    if(!host) return;
+    const p = el(`<span class="precip-particle"></span>`);
+    p.style.left = (10+Math.random()*80)+"%";
+    p.style.background = color||"#f5f5f0";
+    p.style.animationDuration = (0.7+Math.random()*0.5)+"s";
+    host.appendChild(p);
+    p.addEventListener("animationend", ()=>{
+      p.remove();
+      const bed = host.parentElement.querySelector(".precip-bed");
+      if(bed){
+        const h = parseFloat(bed.style.height)||0;
+        bed.style.height = Math.min(46, h+1.6)+"%";
+        bed.style.background = color||"#f5f5f0";
+      }
+    });
+  }
+  function loopBubbles(host, intervalMs, opts){
+    const id = setInterval(()=>spawnBubbleIn(host, opts), intervalMs);
+    return ()=>clearInterval(id);
+  }
+  function loopSteam(host, intervalMs){
+    const id = setInterval(()=>spawnSteamIn(host), intervalMs);
+    return ()=>clearInterval(id);
+  }
+  function loopPrecipitate(host, intervalMs, color){
+    const id = setInterval(()=>spawnPrecipitateIn(host, color), intervalMs);
+    return ()=>clearInterval(id);
+  }
+
+  function build(container, cfg){
+    container.innerHTML = "";
+    container.classList.add("scene-stage");
+    const wrap = el(`<div class="scene-wrap"></div>`);
+    container.appendChild(wrap);
+
+    let vesselEl;
+    if(cfg.vessel==="flame-kettle"){
+      vesselEl = el(`
+        <div class="scene-flamekettle">
+          <div class="scene-steam-host"></div>
+          <div class="kettle-body">
+            <div class="kettle-lid"></div>
+            <div class="kettle-spout"></div>
+            <div class="water"></div>
+            <div class="bubble-host"></div>
+          </div>
+          <div class="burner">
+            <div class="flame f1"></div><div class="flame f2"></div><div class="flame f3"></div>
+          </div>
+        </div>`);
+    } else if(cfg.vessel==="candle"){
+      vesselEl = el(`
+        <div class="scene-candle">
+          <div class="scene-steam-host"></div>
+          <div class="candle-flame"><div class="flame f1"></div></div>
+          <div class="candle-body"></div>
+        </div>`);
+    } else if(cfg.vessel==="beaker"){
+      vesselEl = el(`
+        <div class="scene-beaker">
+          <div class="scene-steam-host"></div>
+          <div class="beaker-body">
+            <div class="frost-overlay"></div>
+            <div class="liquid"></div>
+            <div class="precip-drop-host"></div>
+            <div class="precip-bed"></div>
+            <div class="bubble-host"></div>
+          </div>
+        </div>`);
+    } else if(cfg.vessel==="ice"){
+      vesselEl = el(`
+        <div class="scene-ice">
+          <div class="ice-cube"></div>
+          <div class="puddle"></div>
+        </div>`);
+    }
+    wrap.appendChild(vesselEl);
+
+    const capEl = el(`<div class="scene-caption">${cfg.caption||""}</div>`);
+    container.appendChild(capEl);
+
+    let timers = [];
+    function setActive(active){
+      wrap.classList.toggle("active", active);
+      timers.forEach(t=>clearInterval(t)); timers=[];
+      const water = wrap.querySelector(".water");
+      const liquid = wrap.querySelector(".liquid");
+      if(active){
+        if(cfg.bubbles) timers.push(setInterval(()=>spawnBubbleIn(wrap.querySelector(".bubble-host")), 200));
+        if(cfg.heatFX) timers.push(setInterval(()=>spawnSteamIn(wrap.querySelector(".scene-steam-host")), 380));
+        if(water) water.style.height = "42%";
+        if(liquid) liquid.style.height = "58%";
+        if(cfg.vessel==="ice"){
+          wrap.querySelector(".ice-cube").classList.add("melting");
+          wrap.querySelector(".puddle").classList.add("grow");
+        }
+        if(cfg.coldFX) wrap.querySelector(".frost-overlay")?.classList.add("show");
+        if(cfg.heatFX) wrap.querySelector(".liquid")?.classList.add("warm");
+        if(cfg.colorTo && liquid) liquid.style.background = cfg.colorTo;
+        if(cfg.precipitate && liquid){
+          const bed = wrap.querySelector(".precip-bed");
+          bed.style.height = "0%";
+          timers.push(setInterval(()=>spawnPrecipitateIn(wrap.querySelector(".precip-drop-host"), cfg.precipColor), 160));
+        }
+        if(cfg.shake){
+          wrap.classList.add("shake");
+          setTimeout(()=>wrap.classList.remove("shake"), 650);
+        }
+      } else {
+        if(water) water.style.height = "18%";
+        if(liquid){ liquid.style.height = "34%"; if(cfg.colorFrom) liquid.style.background = cfg.colorFrom; }
+        const bed = wrap.querySelector(".precip-bed");
+        if(bed){ bed.style.height = "0%"; }
+      }
+    }
+    if(cfg.colorFrom && vesselEl){
+      const liquid = wrap.querySelector(".liquid");
+      if(liquid) liquid.style.background = cfg.colorFrom;
+    }
+    function destroy(){ timers.forEach(t=>clearInterval(t)); }
+    return { setActive, destroy };
+  }
+
+  return { build, spawnBubbleIn, spawnSteamIn, spawnPrecipitateIn, burst, loopBubbles, loopSteam, loopPrecipitate };
+})();
