@@ -71,19 +71,19 @@ function inlineNumeric(host, q){
    ======================================================================== */
 const M1_EVENTS = [
   {key:"mum", name:"Mumun yanması", kimyasal:true, gostergeler:["enerji"],
-    scene:{vessel:"candle", heatFX:true, caption:"Alev sürekli ısı ve ışık yayar; mum eriyip azalır, is/duman çıkar."},
-    not_:"Alev ışık ve ısı verir (enerji değişimi göstergesi). Mumun kendisi de yanarak farklı maddelere (CO₂, H₂O, is) dönüşür."},
+    scene:{vessel:"candle", heatFX:true, smoke:true, caption:"Alev sürekli ısı ve ışık yayar; mumun üstünde ince gri bir duman/is tüter, mum eriyip azalır."},
+    not_:"Alev ışık ve ısı verir (enerji değişimi göstergesi); tütmeye başlayan gri duman da tam yanmamış is zerreciklerinin göstergesidir. Mumun kendisi de yanarak farklı maddelere (CO₂, H₂O, is) dönüşür."},
   {key:"fizz", name:"Karbonat + sirke karışımı", kimyasal:true, gostergeler:["gaz"],
-    scene:{vessel:"beaker", bubbles:true, colorFrom:"rgba(255,255,255,.2)", caption:"Karışımdan hemen yoğun gaz kabarcıkları (CO₂) çıkar."},
+    scene:{vessel:"beaker", bubbles:true, bubbleRate:60, bubbleOpts:{minSize:6,sizeRange:10,spread:80}, colorFrom:"rgba(191,223,255,.3)", caption:"Karışımdan hemen yoğun, gözle görülür kabarcıklar (CO₂ gazı) fışkırır."},
     not_:"Gaz çıkışı, gözle görülen en belirgin kimyasal değişim göstergelerinden biridir."},
   {key:"agno3", name:"AgNO₃ + NaCl çözeltileri", kimyasal:true, gostergeler:["katı"],
-    scene:{vessel:"beaker", precipitate:true, precipColor:"#f5f5f0", colorFrom:"rgba(255,255,255,.15)", caption:"İki berrak çözelti karışınca beyaz katı (çökelek) oluşup dibe çöker."},
+    scene:{vessel:"beaker", precipitate:true, precipColor:"#eef1f4", colorFrom:"rgba(191,223,255,.25)", caption:"İki berrak çözelti karışınca belirgin beyaz bir katı (çökelek) oluşup kabın dibinde birikir."},
     not_:"Her iki çözelti de başlangıçta berrakken, karışımda suda çözünmeyen yeni bir katı beliriyor."},
   {key:"renk", name:"İki renksiz çözeltinin karıştırılması", kimyasal:true, gostergeler:["renk"],
     scene:{vessel:"beaker", colorFrom:"rgba(255,255,255,.15)", colorTo:"rgba(250,204,21,.55)", caption:"Renksiz iki çözelti karışınca anında sarı renk oluşur."},
     not_:"Renk değişimi, karışımda yeni bir maddenin (farklı ışık soğuran) oluştuğuna işaret eder."},
   {key:"seker", name:"Şekerin suda çözünmesi", kimyasal:false, gostergeler:[],
-    scene:{vessel:"beaker", colorFrom:"rgba(191,223,255,.35)", caption:"Şeker gözden kaybolur ama tatma/buharlaştırmayla geri elde edilebilir."},
+    scene:{vessel:"beaker", dissolve:true, colorFrom:"rgba(191,223,255,.35)", caption:"Kaşıkla eklenen şeker küpü suyun içinde gözden kaybolur; tatma/buharlaştırmayla yine şeker olarak geri elde edilebilir."},
     not_:"Hiçbir gösterge yok: ne ısı/ışık, ne gaz, ne renk, ne çökelek. Şeker hâlâ şekerdir — bu bir fiziksel değişimdir."},
 ];
 
@@ -206,34 +206,34 @@ MODULE_CONTENT_M1 = {
         {id:"m1c1a", type:"mc", skillTag:"Gösterge tanımlama",
           stem:"Öğrencinin gözlemlerinden hangi ikisi, bu olayın kimyasal bir değişim içerdiğine dair en güçlü kanıttır?",
           options:[
+            {text:"Kekin soğuduktan sonra tartılması"},
             {text:"Karışımın akıcı olması ve fırına konması"},
             {text:"Renk değişimi (açık sarı → koyu altın sarısı) ve kesitte boşlukların (gaz çıkışının izi) oluşması"},
             {text:"Kekin fırından sıcak çıkması"},
-            {text:"Kekin soğuduktan sonra tartılması"},
           ],
-          correctIndex:1,
+          correctIndex:2,
           explainCorrect:"<p>Renk değişimi ve kesitteki boşluklar (pişme sırasında gaz çıkışının kalıcı izi) doğrudan gösterge niteliğindedir.</p>",
           explainWrong:"<p>Sadece ısıtılmış/sıcak olması tek başına kanıt değildir; asıl kanıt gözlemlenen renk değişimi ve gaz çıkışının izidir.</p>"},
         {id:"m1c1b", type:"mc", skillTag:"Veri toplama ve kaydetme",
           stem:"Öğrenci bu gözlemi bilimsel bir gözlem defterine kaydedecek olsa, aşağıdakilerden hangisi kayda geçirilecek en uygun VERİ türüdür?",
           options:[
-            {text:"'Kek çok güzel koktu' gibi kişisel bir yorum"},
             {text:"Pişirme öncesi/sonrası renk, kütle ve kesit görünümüne dair ölçülebilir/gözlemlenebilir kayıtlar"},
             {text:"Sadece tarifin adı ve pişirme süresi"},
             {text:"Kekin lezzetiyle ilgili bir tahmin"},
+            {text:"'Kek çok güzel koktu' gibi kişisel bir yorum"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Bilimsel veri, tekrar kontrol edilebilir, ölçülebilir ya da nesnel olarak gözlemlenebilir kayıtlardır (renk, kütle, görünüm).</p>",
           explainWrong:"<p>Kişisel yorum veya sadece tarif bilgisi, gözlemlenebilir göstergelere dayalı bilimsel veri sayılmaz.</p>"},
         {id:"m1c1c", type:"mc", skillTag:"Alt mikro seviyede açıklama",
           stem:"Kek kütlesinin pişirme sonrası biraz azalmış olması, alt mikro seviyede en iyi nasıl açıklanır?",
           options:[
-            {text:"Kekteki tanecikler küçülerek yok olmuştur"},
-            {text:"Karışımdaki bazı taneciklerin bir kısmı gaz hâline geçip ortama karışarak kabın dışına çıkmıştır, kütle kaybı bu tanecik kaybındandır"},
             {text:"Terazi pişirmeden sonra yanlış ölçüm yapmıştır"},
             {text:"Kek soğurken küçülmüştür, tanecik sayısı değişmemiştir"},
+            {text:"Kekteki tanecikler küçülerek yok olmuştur"},
+            {text:"Karışımdaki bazı taneciklerin bir kısmı gaz hâline geçip ortama karışarak kabın dışına çıkmıştır, kütle kaybı bu tanecik kaybındandır"},
           ],
-          correctIndex:1,
+          correctIndex:3,
           explainCorrect:"<p>Gaz çıkışı, bir kısım maddenin taneciklerinin gaz hâline geçip ortamı terk etmesidir; bu da ölçülen kütlenin azalmasına yol açar (kütle korunur, sadece sistemin dışına tanecik çıkmıştır).</p>",
           explainWrong:"<p>Tanecikler yok olmaz; kütledeki azalma, gaz hâline geçen taneciklerin kabı terk etmesinden kaynaklanır.</p>"},
       ],
@@ -265,12 +265,12 @@ MODULE_CONTENT_M1 = {
         {id:"m1c2b", type:"mc", skillTag:"Alt mikro seviyede açıklama",
           stem:"Bardak 1'de buzun erimesi sırasında su moleküllerine ne olur?",
           options:[
+            {text:"Su moleküllerinin sayısı azalır"},
             {text:"Su molekülleri parçalanıp hidrojen ve oksijen atomlarına ayrılır"},
             {text:"Su molekülleri aynı kalır, sadece aralarındaki düzen ve hareket serbestliği değişir"},
             {text:"Su molekülleri yok olup yerine yeni moleküller oluşur"},
-            {text:"Su moleküllerinin sayısı azalır"},
           ],
-          correctIndex:1,
+          correctIndex:2,
           explainCorrect:"<p>Hâl değişimi fizikseldir: molekülün kendisi (H₂O) değişmez, sadece taneciklerin düzeni/hareketi değişir.</p>",
           explainWrong:"<p>Erime sırasında molekül kimliği değişmez; sadece katı örgüdeki sıkı düzen bozulup sıvı hâlin serbest hareketine geçilir.</p>"},
       ],
@@ -344,7 +344,7 @@ MODULE_CONTENT_M2 = {
         why:"Yanlış: Bu modelde 3 O atomu var ama başlangıçta sadece 2 O atomu vardı. Modelde atom sayısı, tepkime öncesiyle uyuşmuyor — bu kütlenin korunumu kanununu ihlal eder."},
       ];
     // karışık sırada göster
-    const order = [1,0,2];
+    const order = [2,1,0];
     const optHost = container.querySelector("#m2options");
     order.forEach(i=>{
       const o = OPTIONS[i];
@@ -371,9 +371,9 @@ MODULE_CONTENT_M2 = {
       `<p style="font-size:.8rem;color:var(--ink-faint);margin:.6rem 0 .4rem">Arkadaşının önerdiği "sonrası" modeli: </p>` + moleculeGroup(["N","H","H","H"]) + atomDot("N") + atomDot("H") + atomDot("H") + atomDot("H");
 
     const FIX = [
+      {ok:false, text:"Model eksik: kalan N ve H atomları ortamda serbest tek atom olarak bırakılmalı."},
       {ok:false, text:"Model doğrudur, değiştirmeye gerek yok."},
       {ok:true,  text:"Model eksik: kalan 1 N ve 3 H atomu da bir NH₃ molekülü daha oluşturacak şekilde gruplanmalı, çünkü N₂ + 3H₂ → 2NH₃ tepkimesi 2 mol NH₃ üretir."},
-      {ok:false, text:"Model eksik: kalan N ve H atomları ortamda serbest tek atom olarak bırakılmalı."},
     ];
     const fixHost = container.querySelector("#m2fixOptions");
     FIX.forEach(f=>{
@@ -383,7 +383,7 @@ MODULE_CONTENT_M2 = {
         fixHost.dataset.locked="1";
         [...fixHost.children].forEach(c=>c.disabled=true);
         b.classList.add(f.ok?"correct":"incorrect");
-        if(!f.ok) [...fixHost.children][1].classList.add("correct");
+        if(!f.ok) [...fixHost.children][2].classList.add("correct");
         const fb = container.querySelector("#m2fb2");
         fb.className = "feedback show " + (f.ok?"ok":"no");
         fb.innerHTML = f.ok
@@ -421,23 +421,23 @@ MODULE_CONTENT_M2 = {
         {id:"m2c1a", type:"mc", skillTag:"Modeli kanıtla sınama",
           stem:"Öğrencinin çizdiği 'tepkime sonrası' modeli, kütlenin korunumu kanıtıyla sınandığında ne çıkar?",
           options:[
-            {text:"Model doğrudur, çünkü hem öncesinde hem sonrasında sadece oksijen atomları var"},
             {text:"Model yanlıştır: sonrasında 4 O atomu var ama öncesinde 6 O atomu vardı, 2 atom kayıp"},
             {text:"Model yanlıştır: sonrasında fazla atom var"},
             {text:"Modelin doğruluğu atom sayısıyla değil, molekül sayısıyla test edilir"},
+            {text:"Model doğrudur, çünkü hem öncesinde hem sonrasında sadece oksijen atomları var"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Öncesi 2×3=6 O atomu, öğrencinin modelindeki sonrası ise 2×2=4 O atomu. 2 atom kayıp — model kanıtla (atom sayısı korunumu) çelişiyor.</p>",
           explainWrong:"<p>Atom sayısını say: öncesi 6 O, öğrencinin modelindeki sonrası sadece 4 O. Bu, kütlenin korunumuna aykırıdır.</p>"},
         {id:"m2c1b", type:"mc", skillTag:"Modeli geliştirme",
           stem:"2O₃ → 3O₂ denklemine göre, öğrencinin modelini doğru hâle getirmek için 'tepkime sonrası' kısmına ne eklenmelidir?",
           options:[
-            {text:"1 tane daha O₂ molekülü (toplam 3 tane O₂, 6 O atomu olacak şekilde)"},
             {text:"2 tane serbest O atomu"},
             {text:"1 tane O₃ molekülü daha"},
             {text:"Hiçbir şey eklenmemeli, model zaten denklemle uyumlu"},
+            {text:"1 tane daha O₂ molekülü (toplam 3 tane O₂, 6 O atomu olacak şekilde)"},
           ],
-          correctIndex:0,
+          correctIndex:3,
           explainCorrect:"<p>Denklemdeki katsayı 3O₂'dir; 3 molekül × 2 O = 6 O atomu, başlangıçtaki 6 O atomuyla eşleşir.</p>",
           explainWrong:"<p>Katsayı 3O₂ diyor: eksik olan 1 molekül daha O₂ eklenmeli, serbest atom bırakılmamalı.</p>"},
       ],
@@ -462,12 +462,12 @@ MODULE_CONTENT_M2 = {
         {id:"m2c2b", type:"mc", skillTag:"Modeli geliştirme",
           stem:"Grubun modelini düzeltmek için 'tepkime sonrası' kısmı nasıl olmalıdır?",
           options:[
-            {text:"1 CO₂ + 2 H₂O (tüm atomlar iki tam su molekülüne ve bir CO₂ molekülüne dağıtılarak)"},
-            {text:"1 CO₂ + 1 H₂O + serbest atomlar (mevcut hâliyle bırakılmalı)"},
             {text:"2 CO₂ + 1 H₂O"},
             {text:"1 CO₂ + 1 H₂O₂"},
+            {text:"1 CO₂ + 2 H₂O (tüm atomlar iki tam su molekülüne ve bir CO₂ molekülüne dağıtılarak)"},
+            {text:"1 CO₂ + 1 H₂O + serbest atomlar (mevcut hâliyle bırakılmalı)"},
           ],
-          correctIndex:0,
+          correctIndex:2,
           explainCorrect:"<p>CH₄ + 2O₂ → CO₂ + 2H₂O: 1 karbon → 1 CO₂, 4 hidrojen → 2 H₂O (2×2H), 4 oksijen (2O₂'den) → CO₂'deki 2 O + 2H₂O'daki 2 O. Hiç serbest atom kalmaz.</p>",
           explainWrong:"<p>Katsayılara göre ürün tarafı tam olarak 1 CO₂ + 2 H₂O olmalı; tüm atomlar bu iki molekül türü içinde tam olarak yer almalı.</p>"},
       ],
@@ -517,6 +517,11 @@ MODULE_CONTENT_M3 = {
       </div>
     </div>
     <div class="section-card">
+      <h2>🔬 Alt Mikro Seviyede Ne Oluyor?</h2>
+      <p style="font-size:.85rem;color:var(--ink-faint)">Gözlemlediğin gösterge (kabarcık, çökelek, renk...) aslında taneciklerin görünmeyen dünyasındaki bir mekanizmanın sonucu. Aşağıda o mekanizmayı canlandır.</p>
+      <div id="m3micro"></div>
+    </div>
+    <div class="section-card">
       <h2>📓 Gözlem Defteri</h2>
       <div class="table-wrap"><table class="data-table" id="m3log">
         <thead><tr><th>İstasyon</th><th>Gözlenen gösterge</th><th>Tepkime türü</th></tr></thead>
@@ -539,6 +544,7 @@ MODULE_CONTENT_M3 = {
       const sim = Scenes.build(host, st.scene);
       ACTIVE_SIMS.push(sim);
       container.querySelector("#m3result").innerHTML = "";
+      MicroSim[st.key](container.querySelector("#m3micro"));
     }
     sel.addEventListener("change", loadStation);
     container.querySelector("#m3run").addEventListener("click", ()=>{
@@ -577,34 +583,34 @@ MODULE_CONTENT_M3 = {
         {id:"m3c1a", type:"mc", skillTag:"Gösterge tanımlama",
           stem:"Bu işlemde gözlenen ipuçları (siyah tabakanın kaybolması ve gaz kabarcıkları) hangi tepkime türüne işaret eder?",
           options:[
-            {text:"Çökelme tepkimesi, çünkü ortamda bir katı görülüyor"},
             {text:"Redoks (indirgenme-yükseltgenme) tepkimesi, çünkü Ag₂S bileşiğindeki gümüş yeniden metalik hâle (Ag) dönüşüyor ve gaz çıkışı gözleniyor"},
             {text:"Asit-baz tepkimesi, çünkü çözeltinin kokusu değişiyor"},
             {text:"Fiziksel bir değişim, çünkü sadece görünüm değişiyor"},
+            {text:"Çökelme tepkimesi, çünkü ortamda bir katı görülüyor"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Siyah Ag₂S'nin parlak metalik Ag'a dönüşmesi elektron alışverişini (indirgenmeyi) gösterir; eşlik eden gaz çıkışı da redoks tepkimelerinde sık görülen bir göstergedir.</p>",
           explainWrong:"<p>Katı bir tabakanın kaybolup metalik gümüşün ortaya çıkması, yeni bir katının oluşması değil; tam tersine bir bileşiğin elementel hâle dönüşmesidir — bu redoks işaretidir.</p>"},
         {id:"m3c1b", type:"mc", skillTag:"Veri toplama",
           stem:"Kuyumcunun bu gözlemi bilimsel olarak kayda geçirebilmesi için hangi ek veriyi toplaması EN gerekli olurdu?",
           options:[
-            {text:"Yüzüğün marka bilgisini"},
-            {text:"İşlem öncesi ve sonrası yüzük kütlesini ve çözeltideki değişimin süresini"},
             {text:"Yüzüğün fiyatını"},
             {text:"Kuyumcunun bu işlemi kaç yıldır yaptığını"},
+            {text:"Yüzüğün marka bilgisini"},
+            {text:"İşlem öncesi ve sonrası yüzük kütlesini ve çözeltideki değişimin süresini"},
           ],
-          correctIndex:1,
+          correctIndex:3,
           explainCorrect:"<p>Kütle ve süre gibi ölçülebilir/gözlemlenebilir veriler, tepkimenin bilimsel olarak belgelenmesini sağlar.</p>",
           explainWrong:"<p>Marka, fiyat gibi bilgiler tepkimenin bilimsel gözlemiyle ilgisizdir; ölçülebilir veriler (kütle, süre) toplanmalıdır.</p>"},
         {id:"m3c1c", type:"mc", skillTag:"Sembolik ve alt mikro seviyede açıklama",
           stem:"Bu tepkime sembolik olarak Ag₂S + 2Al → 2Ag + Al₂S₃ şeklinde yazılabilir. Bu denklemde gümüşün (Ag) yaşadığı değişim alt mikro seviyede nasıl açıklanır?",
           options:[
+            {text:"Ag atomu başka bir elemente dönüşür"},
             {text:"Ag⁺ iyonu elektron alarak nötr Ag atomuna dönüşür (indirgenir)"},
             {text:"Ag atomu proton kaybederek Ag⁺ iyonuna dönüşür"},
             {text:"Ag atomunun kütlesi değişir"},
-            {text:"Ag atomu başka bir elemente dönüşür"},
           ],
-          correctIndex:0,
+          correctIndex:1,
           explainCorrect:"<p>Ag₂S içindeki Ag⁺ iyonu, alüminyumdan elektron alarak nötr metalik Ag atomuna indirgenir — bu tam olarak bir redoks sürecidir.</p>",
           explainWrong:"<p>Değişen şey Ag'nin yük durumudur: iyon hâlindeyken elektron alıp nötr atom hâline (indirgenerek) dönüşür.</p>"},
       ],
@@ -619,23 +625,23 @@ MODULE_CONTENT_M3 = {
         {id:"m3c2a", type:"mc", skillTag:"Gösterge tanımlama",
           stem:"Kimyagerin açıklamasına göre, bu olayda gözlemlenen kanıt hangi tepkime türüne özgüdür?",
           options:[
+            {text:"Hiçbiri, bu sadece fiziksel bir karışım"},
             {text:"Redoks, çünkü metal iyonları var"},
             {text:"Çökelme, çünkü sulu ortamdaki iyonlar birleşip suda çözünmeyen yeni bir katı oluşturuyor"},
             {text:"Asit-baz, çünkü su ile ilgili bir olay"},
-            {text:"Hiçbiri, bu sadece fiziksel bir karışım"},
           ],
-          correctIndex:1,
+          correctIndex:2,
           explainCorrect:"<p>İki farklı iyon türünün sulu ortamda birleşip çözünmeyen bir katı (çökelek) oluşturması, çökelme tepkimesinin tanımıdır.</p>",
           explainWrong:"<p>Burada elektron alışverişi ya da asit-baz nötralleşmesi değil, iyonların birleşip çözünmeyen katı oluşturması söz konusu — bu çökelme tepkimesidir.</p>"},
         {id:"m3c2b", type:"mc", skillTag:"Sembolik ve alt mikro seviyede açıklama",
           stem:"Bu çökelme tepkimesi genel olarak Ca²⁺(suda) + 2X⁻(suda) → CaX₂(katı) biçiminde yazılabilir. Bu denklemin türü ve mikro yapısı hakkında hangisi doğrudur?",
           options:[
-            {text:"Bu bir tekli yer değiştirme tepkimesidir, çünkü tek bir element serbest hâlde ayrılıyor"},
             {text:"Bu bir çift yönlü yer değiştirme tepkimesidir; sulu ortamdaki serbest iyonlar bir araya gelerek katı örgü hâlinde birleşiyor"},
             {text:"Bu tepkimede herhangi bir yeniden gruplanma yoktur, iyonlar sadece yer değiştiriyor"},
             {text:"Bu tepkime redoks tepkimesidir çünkü iyonlar var"},
+            {text:"Bu bir tekli yer değiştirme tepkimesidir, çünkü tek bir element serbest hâlde ayrılıyor"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Çökelme tepkimeleri, sulu ortamda serbest gezinen iyonların katı bir iyonik örgü hâlinde bir araya gelmesiyle sonuçlanan çift yönlü yer değiştirme tepkimeleridir.</p>",
           explainWrong:"<p>Burada elektron alışverişi (redoks) yoktur; iyonların katyon-anyon eşleşmesiyle katı oluşturması söz konusudur — bu çift yönlü yer değiştirmedir.</p>"},
       ],
@@ -764,12 +770,12 @@ MODULE_CONTENT_M4 = {
         {id:"m4c1a", type:"mc", skillTag:"Ölçülebilir özellik belirleme",
           stem:"Baharatçının kimyon 'miktarını' ifade etmek için kullandığı ölçülebilir özellik(ler) nedir?",
           options:[
-            {text:"Sadece tanecik sayısı"},
-            {text:"Kütle (gram) — ve bu kütleden dolaylı olarak tanecik sayısı"},
             {text:"Sadece rengi"},
             {text:"Kimyonun kokusu"},
+            {text:"Sadece tanecik sayısı"},
+            {text:"Kütle (gram) — ve bu kütleden dolaylı olarak tanecik sayısı"},
           ],
-          correctIndex:1,
+          correctIndex:3,
           explainCorrect:"<p>Baharatçı doğrudan kütleyi ölçüyor; bu kütle, daha önce bulduğu 'bir tanenin kütlesi' oranıyla tanecik sayısına da dönüştürülebilir.</p>",
           explainWrong:"<p>Baharatçının elindeki doğrudan ölçülebilir veri kütledir (gram); tanecik sayısı bu kütleden hesaplanır.</p>"},
         {id:"m4c1b", type:"numeric", unit:"tane", skillTag:"Tanecik sayısına uygun tanım yapma",
@@ -799,23 +805,23 @@ MODULE_CONTENT_M4 = {
         {id:"m4c2a", type:"mc", skillTag:"Tanecik sayısına uygun tanım yapma",
           stem:"Bu tartışmada kim haklıdır ve mol kavramının operasyonel tanımına göre neden?",
           options:[
-            {text:"İlk öğrenci haklı; 'mol' zaten bir kütle birimidir"},
             {text:"İkinci öğrenci haklı; mol bir tanecik SAYISI birimidir (6,02×10²³ tanecik), kütle değildir — bu yüzden 1 mol farklı maddelerin kütleleri farklı olabilir ama tanecik sayıları hep eşittir"},
             {text:"İkisi de haksız; mol hem kütle hem hacim birimidir"},
             {text:"Karşılaştırma imkansız çünkü demir katı, karbon değildir"},
+            {text:"İlk öğrenci haklı; 'mol' zaten bir kütle birimidir"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Mol, düzine gibi bir SAYMA birimidir. 1 mol her zaman 6,02×10²³ tanecik demektir; kütle ise maddenin kendi tane kütlesine bağlı olarak değişir.</p>",
           explainWrong:"<p>Mol bir kütle birimi değildir; sabit olan tanecik sayısıdır (6,02×10²³), kütle değil.</p>"},
         {id:"m4c2b", type:"mc", skillTag:"Ölçülebilir özellik belirleme",
           stem:"Bu tartışmayı deneysel olarak çözmek isteyen bir öğrencinin ölçmesi gereken en uygun iki özellik nedir?",
           options:[
+            {text:"Hacmi (mL cinsinden) tek başına yeterlidir"},
             {text:"Rengi ve kokusu"},
             {text:"1 mol demirin kütlesi ile 1 mol karbonun kütlesi (hassas terazi ile)"},
             {text:"Sadece sıcaklığı"},
-            {text:"Hacmi (mL cinsinden) tek başına yeterlidir"},
           ],
-          correctIndex:1,
+          correctIndex:2,
           explainCorrect:"<p>Tartışmanın odağı kütle olduğuna göre, doğrudan ölçülmesi gereken nicelik her iki maddenin 1 er molünün kütlesidir.</p>",
           explainWrong:"<p>Tartışma kütle üzerine olduğu için, doğrudan hassas terazi ile kütle ölçümü yapılmalıdır.</p>"},
       ],
@@ -833,7 +839,7 @@ MODULE_CONTENT_M5 = {
   hook(container, goNext){
     container.innerHTML = `<div class="hook-card">
       <span class="hook-eyebrow">🔍 Merak Et</span>
-      <p class="hook-phenomenon">Modül 4'te öğrendik: 1 mol her zaman 6,02×10²³ tanecik demek. Demirin molar kütlesi
+      <p class="hook-phenomenon">Modül 4'te öğrendik: 1 mol her zaman 6,02×10²³ tanecik demek. Demirin mol kütlesi
       (1 mol demirin kütlesi) 56 g/mol olarak veriliyor.</p>
       <p style="font-weight:700;margin-bottom:.4rem">Sence 1 mol demirdeki atom sayısı ile kütlesi arasında nasıl bir ilişki (hipotez) kurabiliriz?</p>
       <div id="hookPredict"></div>
@@ -853,13 +859,13 @@ MODULE_CONTENT_M5 = {
     container.innerHTML = `
     <div class="section-card">
       <h2>1️⃣ Hipotez Kur: 1 Mol Demir</h2>
-      <p>Demirin molar kütlesi M(Fe) = 56 g/mol'dür (yani 6,02×10²³ tane Fe atomunun toplam kütlesi 56 gramdır).
+      <p>Demirin mol kütlesi M(Fe) = 56 g/mol'dür (yani 6,02×10²³ tane Fe atomunun toplam kütlesi 56 gramdır).
       Buna göre <b>2 mol</b> demirin kütlesi kaç gram olur? Önce tahmin et.</p>
       <div id="m5hyp"></div>
     </div>
     <div class="section-card">
       <h2>2️⃣ Hipotezi Test Et: Farklı Maddelerle</h2>
-      <p>Aynı ilişkiyi (kütle = mol sayısı × molar kütle) şimdi bir <b>element</b> yerine <b>bileşiklerle</b> (moleküllerle) test edelim.</p>
+      <p>Aynı ilişkiyi (kütle = mol sayısı × mol kütlesi) şimdi bir <b>element</b> yerine <b>bileşiklerle</b> (moleküllerle) test edelim.</p>
       <div class="field"><label>Madde seç</label><div id="m5subSel" class="toggle-row"></div></div>
       <div class="two-col">
         <div>
@@ -890,7 +896,7 @@ MODULE_CONTENT_M5 = {
     inlineNumeric(hyp, {
       unit:"g", answer:112, tolerance:2,
       explainCorrect:"<p>2 mol × 56 g/mol = 112 g. Kütle, mol sayısıyla DOĞRU ORANTILI artıyor: kütle = n × M.</p>",
-      explainWrong:"<p>2 mol Fe = 2 × 56 g/mol = 112 g. İlişki: kütle = mol sayısı (n) × molar kütle (M).</p>",
+      explainWrong:"<p>2 mol Fe = 2 × 56 g/mol = 112 g. İlişki: kütle = mol sayısı (n) × mol kütlesi (M).</p>",
       solution:"<p>kütle = n × M = 2 mol × 56 g/mol = 112 g</p>",
     });
 
@@ -915,7 +921,7 @@ MODULE_CONTENT_M5 = {
       container.querySelector("#m5moleclbl").textContent = s.tur;
       const tbody = container.querySelector("#m5tbl");
       let rows = "";
-      rows += `<tr><td>Molar kütle (M)</td><td>${s.M} g/mol</td></tr>`;
+      rows += `<tr><td>Mol kütlesi (M)</td><td>${s.M} g/mol</td></tr>`;
       rows += `<tr><td>Toplam atom sayısı</td><td>${(n*s.atom*6.02).toFixed(2)}×10²³ atom</td></tr>`;
       if(s.parca){
         const p = s.parca.map(x=>`${(x[1]*n).toFixed(1)} mol ${fmtFormula(x[0])}`).join(" + ");
@@ -957,7 +963,7 @@ MODULE_CONTENT_M5 = {
   contexts:[
     {
       title:"Vitamin Hapı Etiketi",
-      text:`Bir vitamin hapının etiketinde "1 tablet 500 mg C vitamini (askorbik asit, C₆H₈O₆, molar kütlesi 176 g/mol)
+      text:`Bir vitamin hapının etiketinde "1 tablet 500 mg C vitamini (askorbik asit, C₆H₈O₆, mol kütlesi 176 g/mol)
       içerir" yazıyor. Bir öğrenci bu bilgiyi kullanarak tablette kaç mol ve kaç molekül C vitamini olduğunu hesaplamak istiyor.`,
       questions:[
         {id:"m5c1a", type:"numeric", unit:"mol", skillTag:"Hipotezi yeni duruma uygulama",
@@ -969,12 +975,12 @@ MODULE_CONTENT_M5 = {
         {id:"m5c1b", type:"mc", skillTag:"Atom/molekül sayısı-kütle-mol ilişkisini test etme",
           stem:"Bir arkadaşın 'tabletteki molekül sayısını bulmak için 500'ü direkt 6,02×10²³ ile çarpmam yeterli' diyor. Bu doğru mudur?",
           options:[
-            {text:"Evet, kütle direkt tanecik sayısına çarpılabilir"},
-            {text:"Hayır; önce kütle molar kütleye bölünüp mol sayısı bulunmalı, molekül sayısı ancak mol sayısının 6,02×10²³ ile çarpılmasıyla bulunur"},
-            {text:"Evet, çünkü molar kütle önemsizdir"},
+            {text:"Evet, çünkü mol kütlesi önemsizdir"},
             {text:"Hayır, çünkü C vitamini bir element değildir"},
+            {text:"Evet, kütle direkt tanecik sayısına çarpılabilir"},
+            {text:"Hayır; önce kütle mol kütlesine bölünüp mol sayısı bulunmalı, molekül sayısı ancak mol sayısının 6,02×10²³ ile çarpılmasıyla bulunur"},
           ],
-          correctIndex:1,
+          correctIndex:3,
           explainCorrect:"<p>Kütleden tanecik sayısına doğrudan geçilemez; ara adım olarak mutlaka mol sayısı (n = m/M) hesaplanmalıdır.</p>",
           explainWrong:"<p>Zincir hep aynıdır: kütle → (÷M) → mol → (×6,02×10²³) → tanecik. Ara adım atlanamaz.</p>"},
       ],
@@ -987,12 +993,12 @@ MODULE_CONTENT_M5 = {
         {id:"m5c2a", type:"mc", skillTag:"Hipotezi yeni duruma uygulama",
           stem:"İki tüpteki toplam MOLEKÜL sayısı ile toplam ATOM sayısı karşılaştırıldığında hangisi doğrudur?",
           options:[
+            {text:"Atom sayısı sadece kütleye bağlıdır, molekül yapısına bağlı değildir"},
             {text:"Molekül sayıları eşit (her ikisi de 2 mol × 6,02×10²³), ama toplam atom sayıları farklıdır: O₂'de 2×2 mol atom, CO₂'de 2×3 mol atom"},
             {text:"Hem molekül hem atom sayıları birebir eşittir"},
             {text:"Molekül sayıları farklıdır çünkü kütleleri farklıdır"},
-            {text:"Atom sayısı sadece kütleye bağlıdır, molekül yapısına bağlı değildir"},
           ],
-          correctIndex:0,
+          correctIndex:1,
           explainCorrect:"<p>Her ikisi de 2 mol olduğu için molekül sayıları eşittir. Ama O₂ molekülü 2 atomlu, CO₂ molekülü 3 atomludur; bu yüzden toplam atom sayıları farklıdır (4 mol atom'a karşı 6 mol atom).</p>",
           explainWrong:"<p>Mol sayısı eşit olduğunda molekül sayısı da eşittir; ama atom sayısı molekül başına atom sayısına (O₂'de 2, CO₂'de 3) bağlı olduğundan farklı çıkar.</p>"},
         {id:"m5c2b", type:"numeric", unit:"g", skillTag:"Atom/molekül sayısı-kütle-mol ilişkisini test etme",
@@ -1138,34 +1144,34 @@ MODULE_CONTENT_M6 = {
         {id:"m6c1a", type:"mc", skillTag:"Tutarsızlığı belirleme",
           stem:"Teknisyenin yazdığı (katsayısız) C₃H₈ + O₂ → CO₂ + H₂O denklemini atom sayısı açısından incelersen, hangi element sayımı doğrudur?",
           options:[
-            {text:"Karbon (C): sol tarafta 3, sağ tarafta 1 — eşit değil, tutarsızlık var"},
-            {text:"Karbon (C): sol tarafta 1, sağ tarafta 3 — eşit değil, tutarsızlık var"},
             {text:"Hidrojen (H): sol tarafta 2, sağ tarafta 8 — eşit değil, tutarsızlık var"},
             {text:"Bütün elementlerde sol ve sağ taraf zaten eşit, tutarsızlık yok"},
+            {text:"Karbon (C): sol tarafta 3, sağ tarafta 1 — eşit değil, tutarsızlık var"},
+            {text:"Karbon (C): sol tarafta 1, sağ tarafta 3 — eşit değil, tutarsızlık var"},
           ],
-          correctIndex:0,
+          correctIndex:2,
           explainCorrect:"<p>C₃H₈'de 3 karbon var (sol=3), CO₂'de katsayısız 1 karbon var (sağ=1). 3≠1 olduğundan karbon sayısında tutarsızlık vardır — bu denklem denkleştirilmeden kullanılamaz.</p>",
           explainWrong:"<p>Formüllerdeki alt indislere dikkatle bak: C₃H₈'de 3 karbon, CO₂'de (katsayısız) sadece 1 karbon var. Sol ve sağ taraf eşit değil.</p>"},
         {id:"m6c1b", type:"mc", skillTag:"Uygun yolu uygulama",
           stem:"Bu denklemi denkleştirirken önerilen sıra izlenirse (önce az geçen elementler, en son O), hangi katsayı seti doğru sonucu verir?",
           options:[
-            {text:"C₃H₈ + 3O₂ → 3CO₂ + 4H₂O"},
             {text:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O"},
             {text:"2C₃H₈ + 5O₂ → 3CO₂ + 4H₂O"},
             {text:"C₃H₈ + 5O₂ → 3CO₂ + 8H₂O"},
+            {text:"C₃H₈ + 3O₂ → 3CO₂ + 4H₂O"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Önce C: katsayı 3 (CO₂ önüne). Sonra H: katsayı 4 (H₂O önüne, 8H/2=4). Son olarak O: sağda 3×2+4×1=10 O atomu var, bu yüzden solda O₂ katsayısı 10/2=5 olmalı.</p>",
           explainWrong:"<p>Sırayla: C→3CO₂ (3 karbon), H→4H₂O (8 hidrojen), son olarak O sayısını (3×2+4=10) eşitlemek için O₂ katsayısı 5 olmalı: C₃H₈+5O₂→3CO₂+4H₂O.</p>"},
         {id:"m6c1c", type:"mc", skillTag:"Denkliği değerlendirme",
           stem:"C₃H₈ + 5O₂ → 3CO₂ + 4H₂O denklemi için oksijen atomu sayısını kontrol edersen sonuç nedir?",
           options:[
-            {text:"Sol: 10, Sağ: 6+4=10 → eşit, denklem denkleşmiştir"},
             {text:"Sol: 5, Sağ: 3+4=7 → eşit değil"},
             {text:"Sol: 10, Sağ: 3 → eşit değil"},
             {text:"Oksijen kontrolüne gerek yok, C ve H yeterlidir"},
+            {text:"Sol: 10, Sağ: 6+4=10 → eşit, denklem denkleşmiştir"},
           ],
-          correctIndex:0,
+          correctIndex:3,
           explainCorrect:"<p>Sol: 5×2=10 O atomu. Sağ: 3×2 (CO₂'den) + 4×1 (H₂O'dan) = 6+4=10 O atomu. Eşit — denklem gerçekten denkleşmiştir.</p>",
           explainWrong:"<p>Sol taraf 5O₂'den 10 O atomu; sağ taraf 3CO₂'den 6 ve 4H₂O'dan 4, toplam 10 O atomu. Bu eşitlik denkliği doğrular.</p>"},
       ],
@@ -1189,12 +1195,12 @@ MODULE_CONTENT_M6 = {
         {id:"m6c2b", type:"mc", skillTag:"Denkliği değerlendirme",
           stem:"4Al + 3O₂ → 2Al₂O₃ denklemini atom sayısı yönünden değerlendirdiğinde ne bulursun?",
           options:[
-            {text:"Al: sol 4, sağ 2×2=4 (eşit); O: sol 3×2=6, sağ 2×3=6 (eşit) → denklem denkleşmiştir"},
-            {text:"Al: sol 4, sağ 2 (eşit değil)"},
             {text:"O: sol 6, sağ 3 (eşit değil)"},
             {text:"Denklem hâlâ dengesizdir, 5Al gerekir"},
+            {text:"Al: sol 4, sağ 2×2=4 (eşit); O: sol 3×2=6, sağ 2×3=6 (eşit) → denklem denkleşmiştir"},
+            {text:"Al: sol 4, sağ 2 (eşit değil)"},
           ],
-          correctIndex:0,
+          correctIndex:2,
           explainCorrect:"<p>Al: 4=2×2=4. O: 3×2=6=2×3=6. Her iki elementte de sol ve sağ taraf eşit — denklem doğru denkleştirilmiştir.</p>",
           explainWrong:"<p>Dikkatli say: Al için sol 4, sağ 2×2=4. O için sol 3×2=6, sağ 2×3=6. İkisi de eşit.</p>"},
       ],
@@ -1237,7 +1243,8 @@ MODULE_CONTENT_M7 = {
     </div>
     <div class="section-card">
       <h2>🚧 Sınırlayıcı Bileşen (Temel Düzey)</h2>
-      <p>İki tepkenden de belirli miktarlarda versem, hangisi önce tükenir ve tepkimeyi durdurur?</p>
+      <p>İki tepkenden de belirli miktarlarda versem, hangisi önce tükenir ve tepkimeyi durdurur? Değerleri değiştirip dene —
+      <b>peki ya tepkenleri TAM denklemdeki katsayı oranında verirsem, o zaman da bir sınırlayıcı çıkar mı?</b> Bunu da keşfet.</p>
       <div id="m7limInputs" style="display:flex;gap:1rem;flex-wrap:wrap"></div>
       <div class="btn-row"><button class="btn sm" id="m7limCalc">Sınırlayıcı Bileşeni Bul</button></div>
       <div class="callout example" id="m7limOut" style="display:none"></div>
@@ -1285,16 +1292,27 @@ MODULE_CONTENT_M7 = {
       // her tepken için "1 katsayı başına düşen mol" oranı hesapla; en küçük olan sınırlayıcıdır
       const ratios = keys.map(k=> given[k]/cur.coeffs[k]);
       const minRatio = Math.min(...ratios);
-      const limIdx = ratios.indexOf(minRatio);
-      const limKey = keys[limIdx];
+      const maxRatio = Math.max(...ratios);
       const prodKey = Object.keys(cur.coeffs).find(k=>!keys.includes(k));
       const prodMol = minRatio * cur.coeffs[prodKey];
       const out = container.querySelector("#m7limOut");
       out.style.display = "block";
-      out.innerHTML = `<span class="callout-title">🔑 Sınırlayıcı bileşen: ${fmtFormula(limKey)}</span>
-        <p style="margin:0">Her tepkenin "verilen mol ÷ katsayı" oranı: ${keys.map(k=>`${fmtFormula(k)}=${(given[k]/cur.coeffs[k]).toFixed(2)}`).join(", ")}.
-        En küçük oran ${fmtFormula(limKey)}'a ait — bu yüzden önce o tükenir ve tepkimeyi durdurur.
-        Oluşabilecek en fazla ${fmtFormula(prodKey)} miktarı: <b>${prodMol.toFixed(2)} mol</b>.</p>`;
+      const ratioTxt = keys.map(k=>`${fmtFormula(k)}=${(given[k]/cur.coeffs[k]).toFixed(2)}`).join(", ");
+      // oranlar (ölçüm/yuvarlama payıyla) eşitse: iki tepken de tam stokiyometrik oranda,
+      // aynı anda tükeniyor demektir — bu durumda "sınırlayıcı" bileşen YOKTUR.
+      const tie = maxRatio===0 ? true : Math.abs(maxRatio-minRatio)/maxRatio < 0.01;
+      if(tie){
+        out.innerHTML = `<span class="callout-title">⚖️ Sınırlayıcı bileşen yok</span>
+          <p style="margin:0">Her tepkenin "verilen mol ÷ katsayı" oranı: ${ratioTxt}. Oranlar EŞİT — yani her iki tepken de tam stokiyometrik (denklemdeki katsayı oranında) miktarda verilmiş; ikisi de aynı anda, tam olarak tükeniyor. Fazla kalan tepken yok, dolayısıyla sınırlayıcı bileşen kavramı burada uygulanmaz.
+          Oluşabilecek en fazla ${fmtFormula(prodKey)} miktarı: <b>${prodMol.toFixed(2)} mol</b>.</p>`;
+      } else {
+        const limIdx = ratios.indexOf(minRatio);
+        const limKey = keys[limIdx];
+        out.innerHTML = `<span class="callout-title">🔑 Sınırlayıcı bileşen: ${fmtFormula(limKey)}</span>
+          <p style="margin:0">Her tepkenin "verilen mol ÷ katsayı" oranı: ${ratioTxt}.
+          En küçük oran ${fmtFormula(limKey)}'a ait — bu yüzden önce o tükenir ve tepkimeyi durdurur.
+          Oluşabilecek en fazla ${fmtFormula(prodKey)} miktarı: <b>${prodMol.toFixed(2)} mol</b>.</p>`;
+      }
     });
     load();
   },
@@ -1310,7 +1328,7 @@ MODULE_CONTENT_M7 = {
         <div class="chain-arrow"><b>→</b>katsayı oranı</div>
         <div class="chain-box"><b>İstenen madde</b><span>mol / kütle</span></div>
       </div>
-      ${callout("tip","💡 Sınırlayıcı bileşen","<p style='margin:0'>"+kt("Sınırlayıcı bileşen")+", her tepkenin miktarını kendi katsayısına bölüp en KÜÇÜK sonucu bulan tepkendir — o tepken önce biter ve oluşacak ürün miktarını sınırlar. Diğer tepkenden artan kısım tepkimeye girmeden kalır.</p>")}
+      ${callout("tip","💡 Sınırlayıcı bileşen","<p style='margin:0'>"+kt("Sınırlayıcı bileşen")+", her tepkenin miktarını kendi katsayısına bölüp en KÜÇÜK sonucu bulan tepkendir — o tepken önce biter ve oluşacak ürün miktarını sınırlar. Diğer tepkenden artan kısım tepkimeye girmeden kalır. <b>Bu oranlar tam olarak eşitse</b> (tepkenler denklemdeki katsayı oranında verilmişse), ikisi de aynı anda tükenir ve sınırlayıcı bileşen YOKTUR.</p>")}
       ${callout("example","📎 Yüzde verim","<p style='margin:0'>Gerçek deneylerde hesapladığımız (teorik) ürün miktarı ile gerçekte elde edilen (deneysel) miktar bazen farklıdır. "+kt("Yüzde verim")+" = (deneysel/teorik)×100 formülüyle bu fark yüzde olarak ifade edilir. Bu konuya temel düzeyde değinilir.</p>")}
     </div>`;
   },
@@ -1324,23 +1342,23 @@ MODULE_CONTENT_M7 = {
         {id:"m7c1a", type:"mc", skillTag:"Katsayı-mol sayısı ilişkisini belirleme",
           stem:"6 mol N₂'nin tamamı tepkimeye girebilmesi için kaç mol H₂ gerekir?",
           options:[
-            {text:"6 mol (1:1 oranında)"},
             {text:"18 mol (katsayı oranı 1:3 olduğundan 6×3)"},
             {text:"12 mol (elde mevcut olan kadar)"},
             {text:"2 mol (katsayı oranı 3:1 kullanılarak)"},
+            {text:"6 mol (1:1 oranında)"},
           ],
-          correctIndex:1,
+          correctIndex:0,
           explainCorrect:"<p>Denklemde N₂:H₂ oranı 1:3'tür. 6 mol N₂ için gereken H₂ = 6×3 = 18 mol.</p>",
           explainWrong:"<p>Katsayı oranı N₂:H₂ = 1:3 olduğundan, 6 mol N₂'nin tamamı için 6×3=18 mol H₂ gerekir.</p>"},
         {id:"m7c1b", type:"mc", skillTag:"Çıkarım yapma (sınırlayıcı bileşen)",
           stem:"Depoda sadece 12 mol H₂ olduğuna göre, hangi tepken sınırlayıcıdır ve neden?",
           options:[
-            {text:"N₂ sınırlayıcıdır, çünkü mol sayısı H₂'den az"},
-            {text:"H₂ sınırlayıcıdır; çünkü 6 mol N₂'nin tepkimeye girmesi için 18 mol H₂ gerekirken elde sadece 12 mol var, H₂ önce tükenecek"},
             {text:"İkisi de aynı anda biter, sınırlayıcı yoktur"},
             {text:"Sınırlayıcı bileşen sadece kütleyle belirlenir, mol ile belirlenemez"},
+            {text:"N₂ sınırlayıcıdır, çünkü mol sayısı H₂'den az"},
+            {text:"H₂ sınırlayıcıdır; çünkü 6 mol N₂'nin tepkimeye girmesi için 18 mol H₂ gerekirken elde sadece 12 mol var, H₂ önce tükenecek"},
           ],
-          correctIndex:1,
+          correctIndex:3,
           explainCorrect:"<p>Gereken H₂ (18 mol) elde bulunan H₂'den (12 mol) fazla olduğu için H₂ yetersiz kalır ve önce biter — sınırlayıcı bileşen H₂'dir.</p>",
           explainWrong:"<p>Mol sayısının az olması tek başına sınırlayıcı yapmaz; katsayı oranına göre GEREKEN miktarla ELDEKİ miktar karşılaştırılmalı. 12 mol H₂, gereken 18 moldan az olduğu için H₂ sınırlayıcıdır.</p>"},
         {id:"m7c1c", type:"numeric", unit:"mol", skillTag:"Stokiyometrik ilişki kurma",

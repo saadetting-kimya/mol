@@ -89,7 +89,7 @@ const GLOSSARY = [
   {t:"Tekli Yer Değiştirme Tepkimesi", d:"Bir elementin, bir bileşikteki başka bir elementin yerini aldığı tepkime (A + BC → AC + B); bazı redoks tepkimeleri bu türdendir."},
   {t:"Mol", d:"Tanecik sayısını ifade etmek için kullanılan, düzine gibi bir sayma birimi: 1 mol = 6,02×10²³ tanecik (Avogadro sayısı)."},
   {t:"Avogadro Sayısı (Nₐ)", d:"1 moldeki tanecik sayısı: 6,02×10²³. Hangi maddeye ait olursa olsun sabittir."},
-  {t:"Molar Kütle (M)", d:"1 mol maddenin gram cinsinden kütlesi (g/mol). Değeri maddeden maddeye değişir."},
+  {t:"Mol Kütlesi (M)", d:"1 mol maddenin gram cinsinden kütlesi (g/mol). Değeri maddeden maddeye değişir."},
   {t:"İzotop Atom", d:"Aynı elementin, proton sayısı aynı fakat nötron sayısı (dolayısıyla kütle numarası) farklı atomları."},
   {t:"Ortalama Atom Kütlesi", d:"Bir elementin doğada bulunan izotoplarının, bolluk oranlarına göre ağırlıklandırılmış kütle ortalaması."},
   {t:"Atomik Kütle Birimi (akb / u)", d:"Atom ve molekül kütlelerini ifade etmek için kullanılan, karbon-12 izotopunun kütlesinin 1/12'si büyüklüğündeki birim."},
@@ -109,6 +109,8 @@ const ATOM_STYLE = {
   O:{color:"#d64545", r:20, label:"O"},
   N:{color:"#2f6fed", r:20, label:"N"},
   Cl:{color:"#3fae4e", r:22, label:"Cl"},
+  "Na+":{color:"#a78bfa", r:20, label:"Na⁺"},
+  "Cl-":{color:"#34d399", r:22, label:"Cl⁻", tcolor:"#0b2b20"},
 };
 
 /* Modül 4/5 — mol hesap makinesi ve tanecik-kütle örnekleri (eski mol uygulamasından genişletilerek taşındı) */
@@ -119,7 +121,7 @@ const MOLAR_SUBSTANCES = {
          parca:[["H",2],["O",1]]},
   CO2:  {ad:"karbondioksit",M:44,   tur:"molekül",      atom:3, color:"#f472b6", ornek:"soluk verdiğimiz gaz", mol3d:"CO2",
          parca:[["C",1],["O",2]]},
-  NaCl: {ad:"yemek tuzu",   M:58.5, tur:"formül birimi",atom:2, color:"#e2e8f0", ornek:"tuz", mol3d:null,
+  NaCl: {ad:"yemek tuzu",   M:58.5, tur:"formül birimi",atom:2, color:"#e2e8f0", ornek:"tuz", mol3d:"NaCl",
          iyon:[["Na⁺",1],["Cl⁻",1]]},
 };
 
@@ -136,13 +138,13 @@ const REACTION_STATIONS = {
     label:"Çökelme", key:"cokelme",
     eqn:"AgNO₃(suda) + NaCl(suda) → AgCl(katı)↓ + NaNO₃(suda)",
     desc:"Gümüş nitrat çözeltisi ile sofra tuzu çözeltisi karıştırılır. Suda çözünmeyen beyaz gümüş klorür katısı hemen oluşur ve dibe çöker.",
-    scene:{vessel:"beaker", precipitate:true, precipColor:"#f5f5f0", colorFrom:"rgba(255,255,255,.25)", caption:"AgNO₃ + NaCl karıştırılınca beyaz AgCl çökeleği anında oluşur ve dibe çöker."},
+    scene:{vessel:"beaker", precipitate:true, precipColor:"#eef1f4", colorFrom:"rgba(191,223,255,.25)", caption:"AgNO₃ + NaCl karıştırılınca belirgin beyaz AgCl çökeleği anında oluşur ve kabın dibinde birikir."},
   },
   redoks:{
     label:"İndirgenme-Yükseltgenme", key:"redoks",
     eqn:"Zn(katı) + 2HCl(suda) → ZnCl₂(suda) + H₂(gaz)↑",
     desc:"Çinko parçası seyreltik hidroklorik asit içine atılır. Çinko yüzeyinde hızla gaz kabarcıkları (H₂) oluşur; çözelti ılınır.",
-    scene:{vessel:"beaker", bubbles:true, heatFX:false, colorFrom:"rgba(191,223,255,.4)", caption:"Zn + HCl tepkimesinde çinko yüzeyinde hidrojen gazı kabarcıkları oluşur."},
+    scene:{vessel:"beaker", bubbles:true, bubbleRate:70, bubbleOpts:{minSize:6,sizeRange:9,spread:70}, heatFX:false, colorFrom:"rgba(191,223,255,.4)", caption:"Zn + HCl tepkimesinde çinko yüzeyinde gözle görülür hidrojen gazı kabarcıkları oluşur."},
   },
   asitbaz:{
     label:"Asit-Baz", key:"asitbaz",

@@ -65,6 +65,33 @@ const Mol3D = (function(){
       })(),
       bonds:[[0,1,1],[0,2,1],[0,3,1]],
     },
+    NaCl:{
+      label:"Sodyum Klorür (NaCl) — iyonik kristal (örgü)",
+      lattice:true,
+      atoms:(()=>{
+        const sp = 40; // Na/Cl iyonları arası uzaklık — molekül değil, örgüdeki en yakın komşu mesafesi
+        const atoms = [];
+        for(let i=0;i<3;i++) for(let j=0;j<3;j++) for(let k=0;k<2;k++){
+          atoms.push({
+            el: (i+j+k)%2===0 ? "Na+" : "Cl-",
+            x:(i-1)*sp, y:(j-1)*sp, z:(k-0.5)*sp,
+            idx:{i,j,k},
+          });
+        }
+        return atoms;
+      })(),
+      bonds:(()=>{
+        // örgüdeki en yakın komşuları (x, y, z eksenlerinde bir adım ötesi) ince çubuklarla bağla
+        const idxOf = (i,j,k)=> i*6 + j*2 + k; // atoms diziliş sırasıyla birebir (i,j,k döngü sırası)
+        const bonds = [];
+        for(let i=0;i<3;i++) for(let j=0;j<3;j++) for(let k=0;k<2;k++){
+          if(i<2) bonds.push([idxOf(i,j,k), idxOf(i+1,j,k), 1]);
+          if(j<2) bonds.push([idxOf(i,j,k), idxOf(i,j+1,k), 1]);
+          if(k<1) bonds.push([idxOf(i,j,k), idxOf(i,j,k+1), 1]);
+        }
+        return bonds;
+      })(),
+    },
   };
 
   function build(container, key){
@@ -91,8 +118,8 @@ const Mol3D = (function(){
       const n = order||1;
       for(let k=0;k<n;k++){
         const bond = document.createElement("div");
-        bond.className = "mol-bond";
-        const thick = 6;
+        bond.className = "mol-bond"+(mol.lattice?" lattice":"");
+        const thick = mol.lattice ? 2.5 : 6;
         const offset = n>1 ? (k-(n-1)/2)*(thick+3) : 0;
         bond.style.width = len+"px";
         bond.style.height = thick+"px";
