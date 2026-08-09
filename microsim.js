@@ -67,28 +67,31 @@ const MicroSim = (function(){
     async function play(){
       if(playing) return; playing = true;
       stage.innerHTML="";
-      caption.textContent = "Başlangıç: katı çinko (Zn) ile sulu ortamdaki H⁺ iyonları temas hâlinde.";
-      const zn = sprite(stage, {label:"Zn", color:"#8d95a1", x:22, y:50, size:52});
-      const h1 = sprite(stage, {label:"H⁺", color:"#dfe6ee", tcolor:"#12211d", x:72, y:30, size:28});
-      const h2 = sprite(stage, {label:"H⁺", color:"#dfe6ee", tcolor:"#12211d", x:72, y:70, size:28});
-      await sleep(1100);
-      caption.textContent = "Zn atomu 2 elektron kaybeder (yükseltgenir); elektronlar H⁺ iyonlarına aktarılır (indirgenir).";
-      const e1 = movingDot(stage, 30, 44, "e⁻", "electron");
-      const e2 = movingDot(stage, 30, 56, "e⁻", "electron");
+      caption.textContent = "Başlangıç: katı çinko (Zn) ile sulu ortamdaki H⁺ iyonları henüz birbirinden uzak.";
+      const zn = sprite(stage, {label:"Zn", color:"#8d95a1", x:18, y:50, size:52});
+      const h1 = sprite(stage, {label:"H⁺", color:"#dfe6ee", tcolor:"#12211d", x:86, y:28, size:28});
+      const h2 = sprite(stage, {label:"H⁺", color:"#dfe6ee", tcolor:"#12211d", x:86, y:72, size:28});
+      await sleep(1000);
+      caption.textContent = "H⁺ iyonları, Zn atomunun elektronlarınca çekilerek Zn yüzeyine doğru yaklaşıyor.";
+      h1.moveTo(44,32); h2.moveTo(44,68);
+      await sleep(950);
+      caption.textContent = "Temasa yakın mesafede Zn atomu 2 elektron kaybeder (yükseltgenir); elektronler yaklaşan H⁺ iyonlarına aktarılır (indirgenir).";
+      const e1 = movingDot(stage, 26, 38, "e⁻", "electron");
+      const e2 = movingDot(stage, 26, 62, "e⁻", "electron");
       await sleep(150);
-      e1.moveTo(68,31); e2.moveTo(68,69);
-      await sleep(900);
+      e1.moveTo(42,33); e2.moveTo(42,67);
+      await sleep(650);
       e1.remove(); e2.remove();
       zn.setLabel("Zn²⁺"); zn.setSize(44); zn.setColor("#a1a8b3");
       h1.setLabel("H"); h2.setLabel("H");
       await sleep(700);
       caption.textContent = "Nötr hâle gelen 2 H atomu birleşip H₂ molekülünü oluşturur ve gaz olarak ortamdan ayrılır.";
-      h1.moveTo(80,48); h2.moveTo(80,52);
+      h1.moveTo(50,48); h2.moveTo(50,52);
       await sleep(800);
-      h1.moveTo(82,-12); h2.moveTo(82,-12);
+      h1.moveTo(60,-12); h2.moveTo(60,-12);
       h1.fadeOut(); h2.fadeOut();
       await sleep(900);
-      caption.textContent = "Sonuç: Zn → Zn²⁺ (elektron kaybı = yükseltgenme); 2H⁺ → H₂ (elektron kazancı = indirgenme). Elektron aktarımı bu tepkimeyi redoks yapar.";
+      caption.textContent = "Sonuç: Zn → Zn²⁺ (elektron kaybı = yükseltgenme); 2H⁺ → H₂ (elektron kazancı = indirgenme). H⁺ iyonlarının Zn'ye yaklaşıp elektron çekmesi bu aktarımı başlatır.";
       playing = false;
     }
     replayBtn.addEventListener("click", play);
@@ -145,14 +148,22 @@ const MicroSim = (function(){
       const targets = [[30,28],[46,28],[62,28],[30,48],[46,48],[62,48],[30,68],[46,68],[62,68],[78,48]];
       pairs.forEach((p,i)=> p.moveTo(targets[i][0], targets[i][1]));
       await sleep(1000);
-      caption.textContent = "Eşleşen iyonlar katı bir örgü (AgCl) hâlinde birleşip ağırlaşarak kabın dibine çöküyor.";
-      pairs.forEach((p,i)=> p.moveTo(targets[i][0], 86));
-      await sleep(1000);
+      caption.textContent = "Eşleşen iyonlar katı bir örgü (AgCl) hâlinde birleşip ağırlaşarak, sırayla kabın dibine doğru çöküyor.";
       const bed = el(`<div class="micro-precip-bed"></div>`);
       stage.appendChild(bed);
-      await sleep(80);
-      bed.style.height = "20%";
-      caption.textContent = "Sonuç: Ag⁺ + Cl⁻ → AgCl(katı)↓. Suda çözünmeyen bu iyonik örgü, çökelek olarak kabın dibinde birikir.";
+      const n = pairs.length;
+      for(let i=0;i<n;i++){
+        const bx = 8 + i*(84/(n-1));
+        const by = 87 + (i%3)*3;
+        pairs[i].moveTo(bx, by);
+        await sleep(70);
+        const h = 4 + (i+1)*(38/n);
+        bed.style.height = Math.min(42,h)+"%";
+      }
+      await sleep(750);
+      pairs.forEach(p=>{ p.el.classList.add("settled"); });
+      await sleep(500);
+      caption.textContent = "Sonuç: Ag⁺ + Cl⁻ → AgCl(katı)↓. Suda çözünmeyen bu iyonik örgü, tek tek dibe çökerek katı bir çökelek tabakası hâlinde birikir — askıda kalmaz.";
       playing = false;
     }
     replayBtn.addEventListener("click", play);

@@ -138,7 +138,10 @@ const REACTION_STATIONS = {
     label:"Çökelme", key:"cokelme",
     eqn:"AgNO₃(suda) + NaCl(suda) → AgCl(katı)↓ + NaNO₃(suda)",
     desc:"Gümüş nitrat çözeltisi ile sofra tuzu çözeltisi karıştırılır. Suda çözünmeyen beyaz gümüş klorür katısı hemen oluşur ve dibe çöker.",
-    scene:{vessel:"beaker", precipitate:true, precipColor:"#eef1f4", colorFrom:"rgba(191,223,255,.25)", caption:"AgNO₃ + NaCl karıştırılınca belirgin beyaz AgCl çökeleği anında oluşur ve kabın dibinde birikir."},
+    scene:{vessel:"beaker", dualPour:true,
+      pourA:{label:"AgNO₃", color:"rgba(226,232,240,.55)"}, pourB:{label:"NaCl", color:"rgba(191,223,255,.45)"},
+      precipitate:true, precipColor:"#eef1f4", colorTo:"rgba(210,222,236,.55)",
+      caption:"İki kaptaki AgNO₃ ve NaCl çözeltileri birleştirilince, karışan sıvının içinde belirgin beyaz AgCl çökeleği anında oluşur ve kabın dibinde birikir."},
   },
   redoks:{
     label:"İndirgenme-Yükseltgenme", key:"redoks",

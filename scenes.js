@@ -58,11 +58,12 @@ const Scenes = (function(){
     container.appendChild(b);
     b.addEventListener("animationend", ()=> b.remove());
   }
-  /* dibe çöken tanecik (çökelek) üretir */
+  /* dibe çöken tanecik (çökelek) üretir — sıvının İÇİNDE oluşur, dışarıdan düşmez */
   function spawnPrecipitateIn(host, color){
     if(!host) return;
     const p = el(`<span class="precip-particle"></span>`);
     p.style.left = (10+Math.random()*80)+"%";
+    p.style.top = (40+Math.random()*22)+"%";
     p.style.background = color||"#f5f5f0";
     p.style.animationDuration = (0.7+Math.random()*0.5)+"s";
     host.appendChild(p);
@@ -118,9 +119,15 @@ const Scenes = (function(){
           <div class="candle-body"></div>
         </div>`);
     } else if(cfg.vessel==="beaker"){
+      const pourRow = cfg.dualPour ? `
+          <div class="pour-row">
+            <div class="pour-beaker pour-left"><div class="pour-liquid" style="background:${cfg.pourA?.color||'#bcdfff'}"></div><div class="pour-label">${cfg.pourA?.label||""}</div></div>
+            <div class="pour-beaker pour-right"><div class="pour-liquid" style="background:${cfg.pourB?.color||'#bcdfff'}"></div><div class="pour-label">${cfg.pourB?.label||""}</div></div>
+          </div>` : "";
       vesselEl = el(`
-        <div class="scene-beaker">
+        <div class="scene-beaker${cfg.dualPour?" dual":""}">
           <div class="scene-steam-host"></div>
+          ${pourRow}
           <div class="beaker-body">
             <div class="frost-overlay"></div>
             <div class="liquid"></div>
@@ -152,20 +159,12 @@ const Scenes = (function(){
         if(cfg.bubbles) timers.push(setInterval(()=>spawnBubbleIn(wrap.querySelector(".bubble-host"), cfg.bubbleOpts), cfg.bubbleRate||200));
         if(cfg.heatFX) timers.push(setInterval(()=>spawnSteamIn(wrap.querySelector(".scene-steam-host")), 380));
         if(cfg.smoke) timers.push(setInterval(()=>spawnSmokeIn(wrap.querySelector(".scene-steam-host")), 500));
-        if(water) water.style.height = "42%";
-        if(liquid) liquid.style.height = "58%";
         if(cfg.vessel==="ice"){
           wrap.querySelector(".ice-cube").classList.add("melting");
           wrap.querySelector(".puddle").classList.add("grow");
         }
         if(cfg.coldFX) wrap.querySelector(".frost-overlay")?.classList.add("show");
         if(cfg.heatFX) wrap.querySelector(".liquid")?.classList.add("warm");
-        if(cfg.colorTo && liquid) liquid.style.background = cfg.colorTo;
-        if(cfg.precipitate && liquid){
-          const bed = wrap.querySelector(".precip-bed");
-          bed.style.height = "0%";
-          timers.push(setInterval(()=>spawnPrecipitateIn(wrap.querySelector(".precip-drop-host"), cfg.precipColor), 160));
-        }
         if(cfg.dissolve){
           const dh = wrap.querySelector(".dissolve-host");
           spawnDissolve(dh);
@@ -175,9 +174,37 @@ const Scenes = (function(){
           wrap.classList.add("shake");
           setTimeout(()=>wrap.classList.remove("shake"), 650);
         }
+        if(cfg.dualPour){
+          if(water) water.style.height = "42%";
+          const bed = wrap.querySelector(".precip-bed");
+          if(bed) bed.style.height = "0%";
+          const pourRow = wrap.querySelector(".pour-row");
+          pourRow?.classList.add("pouring");
+          timers.push(setTimeout(()=>{
+            if(liquid){ liquid.style.height = "58%"; if(cfg.colorTo) liquid.style.background = cfg.colorTo; }
+            pourRow?.classList.add("poured");
+            if(cfg.precipitate && liquid){
+              timers.push(setInterval(()=>spawnPrecipitateIn(wrap.querySelector(".precip-drop-host"), cfg.precipColor), 160));
+            }
+          }, 750));
+        } else {
+          if(water) water.style.height = "42%";
+          if(liquid) liquid.style.height = "58%";
+          if(cfg.colorTo && liquid) liquid.style.background = cfg.colorTo;
+          if(cfg.precipitate && liquid){
+            const bed = wrap.querySelector(".precip-bed");
+            bed.style.height = "0%";
+            timers.push(setInterval(()=>spawnPrecipitateIn(wrap.querySelector(".precip-drop-host"), cfg.precipColor), 160));
+          }
+        }
       } else {
         if(water) water.style.height = "18%";
-        if(liquid){ liquid.style.height = "34%"; if(cfg.colorFrom) liquid.style.background = cfg.colorFrom; }
+        if(cfg.dualPour){
+          if(liquid){ liquid.style.height = "0%"; liquid.style.background = ""; }
+          wrap.querySelector(".pour-row")?.classList.remove("pouring","poured");
+        } else if(liquid){
+          liquid.style.height = "34%"; if(cfg.colorFrom) liquid.style.background = cfg.colorFrom;
+        }
         const bed = wrap.querySelector(".precip-bed");
         if(bed){ bed.style.height = "0%"; }
       }
