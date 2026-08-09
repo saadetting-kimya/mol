@@ -28,6 +28,27 @@ const Scenes = (function(){
     host.appendChild(s);
     s.addEventListener("animationend", ()=> s.remove());
   }
+  /* mumun isten koyu/gri dumanı — beyaz buhardan (steam) görsel olarak ayrışır */
+  function spawnSmokeIn(host){
+    if(!host) return;
+    const s = el(`<span class="smoke"></span>`);
+    s.style.left = (36+Math.random()*28)+"%";
+    s.style.animationDuration = (1.8+Math.random()*1.0)+"s";
+    host.appendChild(s);
+    s.addEventListener("animationend", ()=> s.remove());
+  }
+  /* şeker/tuz gibi katıların kaşıkla eklenip sıvı içinde eriyip kaybolması */
+  function spawnDissolve(host){
+    if(!host) return;
+    const g = el(`<span class="dissolve-spoon">🥄</span>`);
+    host.appendChild(g);
+    g.addEventListener("animationend", ()=> g.remove());
+    setTimeout(()=>{
+      const cube = el(`<span class="dissolve-cube"></span>`);
+      host.appendChild(cube);
+      cube.addEventListener("animationend", ()=> cube.remove());
+    }, 550);
+  }
   function burst(container, opts){
     opts = opts||{};
     const cs = getComputedStyle(container);
@@ -107,6 +128,7 @@ const Scenes = (function(){
             <div class="precip-bed"></div>
             <div class="bubble-host"></div>
           </div>
+          <div class="dissolve-host"></div>
         </div>`);
     } else if(cfg.vessel==="ice"){
       vesselEl = el(`
@@ -127,8 +149,9 @@ const Scenes = (function(){
       const water = wrap.querySelector(".water");
       const liquid = wrap.querySelector(".liquid");
       if(active){
-        if(cfg.bubbles) timers.push(setInterval(()=>spawnBubbleIn(wrap.querySelector(".bubble-host")), 200));
+        if(cfg.bubbles) timers.push(setInterval(()=>spawnBubbleIn(wrap.querySelector(".bubble-host"), cfg.bubbleOpts), cfg.bubbleRate||200));
         if(cfg.heatFX) timers.push(setInterval(()=>spawnSteamIn(wrap.querySelector(".scene-steam-host")), 380));
+        if(cfg.smoke) timers.push(setInterval(()=>spawnSmokeIn(wrap.querySelector(".scene-steam-host")), 500));
         if(water) water.style.height = "42%";
         if(liquid) liquid.style.height = "58%";
         if(cfg.vessel==="ice"){
@@ -142,6 +165,11 @@ const Scenes = (function(){
           const bed = wrap.querySelector(".precip-bed");
           bed.style.height = "0%";
           timers.push(setInterval(()=>spawnPrecipitateIn(wrap.querySelector(".precip-drop-host"), cfg.precipColor), 160));
+        }
+        if(cfg.dissolve){
+          const dh = wrap.querySelector(".dissolve-host");
+          spawnDissolve(dh);
+          timers.push(setInterval(()=>spawnDissolve(dh), 2200));
         }
         if(cfg.shake){
           wrap.classList.add("shake");
@@ -162,5 +190,5 @@ const Scenes = (function(){
     return { setActive, destroy };
   }
 
-  return { build, spawnBubbleIn, spawnSteamIn, spawnPrecipitateIn, burst, loopBubbles, loopSteam, loopPrecipitate };
+  return { build, spawnBubbleIn, spawnSteamIn, spawnSmokeIn, spawnDissolve, spawnPrecipitateIn, burst, loopBubbles, loopSteam, loopPrecipitate };
 })();
